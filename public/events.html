@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Varphi Club - Events</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/events.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-mode">
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="8" fill="url(#logo-gradient)"/>
+                    <path d="M10 20L15 10L20 20L15 15L10 20Z" fill="white"/>
+                    <path d="M20 20L25 10L30 20L25 15L20 20Z" fill="white" opacity="0.7"/>
+                    <text x="20" y="32" font-family="Cairo" font-size="14" fill="white" text-anchor="middle">π</text>
+                    <defs>
+                        <linearGradient id="logo-gradient" x1="0" y1="0" x2="40" y2="40">
+                            <stop offset="0%" stop-color="#00A3FF"/>
+                            <stop offset="100%" stop-color="#0066CC"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="logo-text">Varphi Club</span>
+            </div>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About Us</a></li>
+                <li><a href="events.html" class="nav-link active">Events</a></li>
+                <li><a href="join.html" class="nav-link">Join Us</a></li>
+                <li><a href="admin-firebase.html" class="nav-link">Administration</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <svg class="sun-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                    <circle cx="10" cy="10" r="4"/>
+                    <path d="M10 0v4M10 16v4M20 10h-4M4 10H0M17.07 2.93l-2.83 2.83M5.76 14.24l-2.83 2.83M17.07 17.07l-2.83-2.83M5.76 5.76L2.93 2.93"/>
+                </svg>
+                <svg class="moon-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                    <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="events-hero">
+        <div class="container">
+            <h1 class="page-title" data-aos="fade-up">Events</h1>
+            <p class="page-subtitle" data-aos="fade-up" data-aos-delay="100">
+                Discover our upcoming events and register for workshops, competitions, and lectures
+            </p>
+        </div>
+    </section>
+
+    <!-- Highlighted Event -->
+    <section class="highlight-event">
+        <div class="container">
+            <div class="highlight-card" data-aos="fade-up">
+                <div class="highlight-badge">Featured Event</div>
+                <div class="highlight-content">
+                    <div class="highlight-info">
+                        <h2 class="highlight-title">National Mathematics Competition 2025</h2>
+                        <p class="highlight-description">
+                            Join us for the biggest math competition nationwide. Valuable prizes, exciting challenges, and an opportunity to showcase your skills before an international panel of experts.
+                        </p>
+                        <div class="highlight-meta">
+                            <div class="meta-item">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                    <path d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"/>
+                                </svg>
+                                <span>April 25, 2025</span>
+                            </div>
+                            <div class="meta-item">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                    <path d="M10 2a8 8 0 100 16 8 8 0 000-16zm1 11H9v-2h2v2zm0-4H9V5h2v4z"/>
+                                </svg>
+                                <span>9:00 AM - 5:00 PM</span>
+                            </div>
+                            <div class="meta-item">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                    <path d="M10 2a6 6 0 00-6 6c0 4.314 6 10 6 10s6-5.686 6-10a6 6 0 00-6-6zm0 8a2 2 0 110-4 2 2 0 010 4z"/>
+                                </svg>
+                                <span>Main Auditorium</span>
+                            </div>
+                        </div>
+                        <div class="countdown" id="countdown">
+                            <div class="countdown-item">
+                                <span class="countdown-value" id="days">00</span>
+                                <span class="countdown-label">Days</span>
+                            </div>
+                            <div class="countdown-item">
+                                <span class="countdown-value" id="hours">00</span>
+                                <span class="countdown-label">Hours</span>
+                            </div>
+                            <div class="countdown-item">
+                                <span class="countdown-value" id="minutes">00</span>
+                                <span class="countdown-label">Minutes</span>
+                            </div>
+                            <div class="countdown-item">
+                                <span class="countdown-value" id="seconds">00</span>
+                                <span class="countdown-label">Seconds</span>
+                            </div>
+                        </div>
+                        <button class="register-button">Register Now</button>
+                    </div>
+                    <div class="highlight-image">
+                        <img src="/placeholder.svg?height=400&width=600" alt="National Competition" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="events-filters">
+        <div class="container">
+            <div class="filters-bar">
+                <div class="filter-group">
+                    <label for="typeFilter" class="sr-only">Event Type</label>
+                    <select id="typeFilter" class="filter-select">
+                        <option value="all">All Types</option>
+                        <option value="workshop">Workshop</option>
+                        <option value="competition">Competition</option>
+                        <option value="lecture">Lecture</option>
+                        <option value="seminar">Seminar</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="levelFilter" class="sr-only">Level</label>
+                    <select id="levelFilter" class="filter-select">
+                        <option value="all">All Levels</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="searchInput" class="sr-only">Search</label>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search for an event...">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Grid -->
+    <section class="events-grid-section">
+        <div class="container">
+            <div class="events-grid" id="eventsGrid">
+                <!-- Event Card 1 -->
+                <div class="event-card" data-type="workshop" data-level="beginner" data-aos="fade-up">
+                    <div class="event-card-image">
+                        <img src="/placeholder.svg?height=200&width=400" alt="Calculus Workshop" loading="lazy">
+                        <div class="event-badge workshop">Workshop</div>
+                    </div>
+                    <div class="event-card-content">
+                        <div class="event-card-date">
+                            <span class="date-day">15</span>
+                            <span class="date-month">Mar</span>
+                        </div>
+                        <h3 class="event-card-title">Calculus Workshop</h3>
+                        <p class="event-card-description">Comprehensive introduction to calculus with practical applications and interactive examples</p>
+                        <div class="event-card-meta">
+                            <span class="meta-level beginner">Beginner</span>
+                            <span class="meta-seats">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                    <path d="M8 8a3 3 0 100-6 3 3 0 000 6zM12.93 11.93A7 7 0 118 1a7 7 0 014.93 10.93z"/>
+                                </svg>
+                                25 seats left
+                            </span>
+                        </div>
+                        <button class="event-details-btn" onclick="openEventModal(1)">Details</button>
+                    </div>
+                </div>
+
+                <!-- Event Card 2 -->
+                <div class="event-card" data-type="competition" data-level="intermediate" data-aos="fade-up" data-aos-delay="100">
+                    <div class="event-card-image">
+                        <img src="/placeholder.svg?height=200&width=400" alt="Math Olympiad" loading="lazy">
+                        <div class="event-badge competition">Competition</div>
+                    </div>
+                    <div class="event-card-content">
+                        <div class="event-card-date">
+                            <span class="date-day">22</span>
+                            <span class="date-month">Mar</span>
+                        </div>
+                        <h3 class="event-card-title">University Math Olympiad</h3>
+                        <p class="event-card-description">Challenge yourself in a comprehensive competition covering various branches of mathematics</p>
+                        <div class="event-card-meta">
+                            <span class="meta-level intermediate">Intermediate</span>
+                            <span class="meta-seats">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                    <path d="M8 8a3 3 0 100-6 3 3 0 000 6zM12.93 11.93A7 7 0 118 1a7 7 0 014.93 10.93z"/>
+                                </svg>
+                                50 seats left
+                            </span>
+                        </div>
+                        <button class="event-details-btn" onclick="openEventModal(2)">Details</button>
+                    </div>
+                </div>
+
+                <!-- Event Card 3 -->
+                <div class="event-card" data-type="lecture" data-level="advanced" data-aos="fade-up" data-aos-delay="200">
+                    <div class="event-card-image">
+                        <img src="/placeholder.svg?height=200&width=400" alt="Topology Lecture" loading="lazy">
+                        <div class="event-badge lecture">Lecture</div>
+                    </div>
+                    <div class="event-card-content">
+                        <div class="event-card-date">
+                            <span class="date-day">05</span>
+                            <span class="date-month">Apr</span>
+                        </div>
+                        <h3 class="event-card-title">Introduction to Topology</h3>
+                        <p class="event-card-description">Advanced lecture on topology with Professor Ahmed Ben Ali</p>
+                        <div class="event-card-meta">
+                            <span class="meta-level advanced">Advanced</span>
+                            <span class="meta-seats">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                    <path d="M8 8a3 3 0 100-6 3 3 0 000 6zM12.93 11.93A7 7 0 118 1a7 7 0 014.93 10.93z"/>
+                                </svg>
+                                15 seats left
+                            </span>
+                        </div>
+                        <button class="event-details-btn" onclick="openEventModal(3)">Details</button>
+                    </div>
+                </div>
+
+                <!-- Event Card 4 -->
+                <div class="event-card" data-type="seminar" data-level="intermediate" data-aos="fade-up" data-aos-delay="300">
+                    <div class="event-card-image">
+                        <img src="/placeholder.svg?height=200&width=400" alt="Cryptography Seminar" loading="lazy">
+                        <div class="event-badge seminar">Seminar</div>
+                    </div>
+                    <div class="event-card-content">
+                        <div class="event-card-date">
+                            <span class="date-day">12</span>
+                            <span class="date-month">Apr</span>
+                        </div>
+                        <h3 class="event-card-title">Mathematics and Cryptography</h3>
+                        <p class="event-card-description">Seminar on the role of mathematics in information security and modern cryptography</p>
+                        <div class="event-card-meta">
+                            <span class="meta-level intermediate">Intermediate</span>
+                            <span class="meta-seats">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                    <path d="M8 8a3 3 0 100-6 3 3 0 000 6zM12.93 11.93A7 7 0 118 1a7 7 0 014.93 10.93z"/>
+                                </svg>
+                                30 seats left
+                            </span>
+                        </div>
+                        <button class="event-details-btn" onclick="openEventModal(4)">Details</button>
+                    </div>
+                </div>
+
+                <!-- Event Card 5 -->
+                <div class="event-card" data-type="workshop" data-level="beginner" data-aos="fade-up" data-aos-delay="400">
+                    <div class="event-card-image">
+                        <img src="/placeholder.svg?height=200&width=400" alt="Python Workshop" loading="lazy">
+                        <div class="event-badge workshop">Workshop</div>
+                    </div>
+                    <div class="event-card-content">
+                        <div class="event-card-date">
+                            <span class="date-day">18</span>
+                            <span class="date-month">Apr</span>
+                        </div>
+                        <h3 class="event-card-title">Python Programming for Mathematics</h3>
+                        <p class="event-card-description">Learn how to use Python to solve complex mathematical problems</p>
+                        <div class="event-card-meta">
+                            <span class="meta-level beginner">Beginner</span>
+                            <span class="meta-seats">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                    <path d="M8 8a3 3 0 100-6 3 3 0 000 6zM12.93 11.93A7 7 0 118 1a7 7 0 014.93 10.93z"/>
+                                </svg>
+                                20 seats left
+                            </span>
+                        </div>
+                        <button class="event-details-btn" onclick="openEventModal(5)">Details</button>
+                    </div>
+                </div>
+
+                <!-- Event Card 6 -->
+                <div class="event-card" data-type="competition" data-level="advanced" data-aos="fade-up" data-aos-delay="500">
+                    <div class="event-card-image">
+                        <img src="/placeholder.svg?height=200&width=400" alt="International Challenge" loading="lazy">
+                        <div class="event-badge competition">Competition</div>
+                    </div>
+                    <div class="event-card-content">
+                        <div class="event-card-date">
+                            <span class="date-day">28</span>
+                            <span class="date-month">Apr</span>
+                        </div>
+                        <h3 class="event-card-title">International Math Challenge</h3>
+                        <p class="event-card-description">International online competition with universities from around the world</p>
+                        <div class="event-card-meta">
+                            <span class="meta-level advanced">Advanced</span>
+                            <span class="meta-seats">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                    <path d="M8 8a3 3 0 100-6 3 3 0 000 6zM12.93 11.93A7 7 0 118 1a7 7 0 014.93 10.93z"/>
+                                </svg>
+                                10 seats left
+                            </span>
+                        </div>
+                        <button class="event-details-btn" onclick="openEventModal(6)">Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Modal -->
+    <div class="modal" id="eventModal">
+        <div class="modal-overlay" onclick="closeEventModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeEventModal()" aria-label="Close">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will be dynamically inserted -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">Varphi Club</h3>
+                    <p class="footer-description">We strive to promote mathematics culture and develop students' skills in logical and analytical thinking</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="join.html">Join Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-heading">Contact Us</h4>
+                    <ul class="footer-contact">
+                        <li>Email: math.club@uni.edu.dz</li>
+                        <li>Phone: +213 123 456 789</li>
+                        <li>Location: University Campus, Main Building</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Varphi Club. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/events.js"></script>
+</body>
+</html>

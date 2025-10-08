@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Varphi Club - Join Us</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/join.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-mode">
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="8" fill="url(#logo-gradient)"/>
+                    <path d="M10 20L15 10L20 20L15 15L10 20Z" fill="white"/>
+                    <path d="M20 20L25 10L30 20L25 15L20 20Z" fill="white" opacity="0.7"/>
+                    <text x="20" y="32" font-family="Inter" font-size="14" fill="white" text-anchor="middle">φ</text>
+                    <defs>
+                        <linearGradient id="logo-gradient" x1="0" y1="0" x2="40" y2="40">
+                            <stop offset="0%" stop-color="#00A3FF"/>
+                            <stop offset="100%" stop-color="#0066CC"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="logo-text">Varphi Club</span>
+            </div>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About Us</a></li>
+                <li><a href="events.html" class="nav-link">Events</a></li>
+                <li><a href="join.html" class="nav-link active">Join Us</a></li>
+                <li><a href="admin-firebase.html" class="nav-link">Admin</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <svg class="sun-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                    <circle cx="10" cy="10" r="4"/>
+                    <path d="M10 0v4M10 16v4M20 10h-4M4 10H0M17.07 2.93l-2.83 2.83M5.76 14.24l-2.83 2.83M17.07 17.07l-2.83-2.83M5.76 5.76L2.93 2.93"/>
+                </svg>
+                <svg class="moon-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                    <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="join-hero">
+        <div class="container">
+            <h1 class="page-title" data-aos="fade-up">Join Varphi Club</h1>
+            <p class="page-subtitle" data-aos="fade-up" data-aos-delay="100">
+                Start your journey with us in the world of numbers and equations
+            </p>
+        </div>
+    </section>
+
+    <!-- Progress Bar -->
+    <section class="progress-section">
+        <div class="container">
+            <div class="progress-bar-container" data-aos="fade-up">
+                <div class="progress-bar" id="progressBar"></div>
+                <div class="progress-text" id="progressText">0%</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Timeline -->
+    <section class="join-timeline-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Steps to Join</h2>
+            <div class="join-timeline">
+                <div class="timeline-step" data-step="1" data-aos="fade-up" data-aos-delay="100">
+                    <div class="step-marker">
+                        <div class="step-number">1</div>
+                        <div class="step-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                <path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="step-content">
+                        <h3 class="step-title">Learn About the Club</h3>
+                        <p class="step-description">Read about our vision, mission, and the events we offer</p>
+                        <button class="step-button" onclick="completeStep(1)">Done</button>
+                    </div>
+                </div>
+
+                <div class="timeline-step" data-step="2" data-aos="fade-up" data-aos-delay="200">
+                    <div class="step-marker">
+                        <div class="step-number">2</div>
+                        <div class="step-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 11l3 3L22 4"/>
+                                <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="step-content">
+                        <h3 class="step-title">Check Membership Requirements</h3>
+                        <p class="step-description">You must be a registered university student with a passion for mathematics</p>
+                        <button class="step-button" onclick="completeStep(2)">Done</button>
+                    </div>
+                </div>
+
+                <div class="timeline-step" data-step="3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="step-marker">
+                        <div class="step-number">3</div>
+                        <div class="step-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                                <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="step-content">
+                        <h3 class="step-title">Prepare Your Documents</h3>
+                        <p class="step-description">Full name, university email, year of study, major, and reason for joining</p>
+                        <button class="step-button" onclick="completeStep(3)">Done</button>
+                    </div>
+                </div>
+
+                <div class="timeline-step" data-step="4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="step-marker">
+                        <div class="step-number">4</div>
+                        <div class="step-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+                                <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="step-content">
+                        <h3 class="step-title">Fill Out the Registration Form</h3>
+                        <p class="step-description">Complete the form below with your correct information</p>
+                        <button class="step-button" onclick="scrollToForm()">Start</button>
+                    </div>
+                </div>
+
+                <div class="timeline-step" data-step="5" data-aos="fade-up" data-aos-delay="500">
+                    <div class="step-marker">
+                        <div class="step-number">5</div>
+                        <div class="step-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                                <path d="M22 4L12 14.01l-3-3"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="step-content">
+                        <h3 class="step-title">Wait for Acceptance</h3>
+                        <p class="step-description">We'll review your application and send you confirmation within 48 hours</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form -->
+    <section class="registration-section" id="registrationForm">
+        <div class="container">
+            <div class="form-container" data-aos="fade-up">
+                <h2 class="form-title">Registration Form</h2>
+                <p class="form-subtitle">Fill in all required fields to join the club</p>
+                
+                <form id="joinForm" class="join-form" novalidate>
+                    <!-- Full Name -->
+                    <div class="form-group">
+                        <label for="fullName" class="form-label">
+                            Full Name <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="fullName" 
+                            name="fullName" 
+                            class="form-input" 
+                            required
+                            minlength="3"
+                            placeholder="Enter your full name"
+                        >
+                        <span class="form-error" id="fullNameError"></span>
+                    </div>
+
+                    <!-- University Email -->
+                    <div class="form-group">
+                        <label for="email" class="form-label">
+                            Email <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="form-input" 
+                            required
+                            pattern="^[a-zA-Z0-9._%+-]+@gmail\.com$"
+                            placeholder="example@gmail.com"
+                        >
+                        <span class="form-error" id="emailError"></span>
+                        <span class="form-hint">Your Email</span>
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div class="form-group">
+                        <label for="phone" class="form-label">
+                            Phone Number <span class="optional">(optional)</span>
+                        </label>
+                        <input 
+                            type="tel" 
+                            id="phone" 
+                            name="phone" 
+                            class="form-input"
+                            pattern="^(\+1|1)?[0-9]{10}$"
+                            placeholder="0666666"
+                        >
+                        <span class="form-error" id="phoneError"></span>
+                    </div>
+
+                    <!-- Year of Study -->
+                    <div class="form-group">
+                        <label for="year" class="form-label">
+                            Year of Study <span class="required">*</span>
+                        </label>
+                        <select id="year" name="year" class="form-select" required>
+                            <option value="">Select Year</option>
+                            <option value="1">L1</option>
+                            <option value="2">L2</option>
+                            <option value="3">L3</option>
+                            <option value="master1">Master's 1</option>
+                            <option value="master2">Master's 2</option>
+                            <option value="phd">PhD</option>
+                        </select>
+                        <span class="form-error" id="yearError"></span>
+                    </div>
+
+                    <!-- Major -->
+                    <div class="form-group">
+                        <label for="major" class="form-label">
+                            Major <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="major" 
+                            name="major" 
+                            class="form-input" 
+                            required
+                            minlength="3"
+                            placeholder="e.g., Mathematics, Physics, Engineering"
+                        >
+                        <span class="form-error" id="majorError"></span>
+                    </div>
+
+                    <!-- Why Join -->
+                    <div class="form-group">
+                        <label for="reason" class="form-label">
+                            Why do you want to join? <span class="required">*</span>
+                        </label>
+                        <textarea 
+                            id="reason" 
+                            name="reason" 
+                            class="form-textarea" 
+                            required
+                            minlength="10"
+                            maxlength="500"
+                            rows="5"
+                            placeholder="Explain your motivation for joining Varphi Club (10-500 characters)"
+                        ></textarea>
+                        <div class="char-counter">
+                            <span id="charCount">0</span> / 500 characters
+                        </div>
+                        <span class="form-error" id="reasonError"></span>
+                    </div>
+
+                    <!-- File Upload -->
+                    <div class="form-group">
+                        <label for="cv" class="form-label">
+                            shcool certificate <span class="optional">(optional)</span>
+                        </label>
+                        <div class="file-upload">
+                            <input 
+                                type="file" 
+                                id="cv" 
+                                name="cv" 
+                                class="file-input"
+                                accept=".pdf,.doc,.docx"
+                            >
+                            <label for="cv" class="file-label">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                    <path d="M16.88 9.1A4 4 0 0 1 16 17H5a5 5 0 0 1-1-9.9V7a3 3 0 0 1 4.52-2.59A4.98 4.98 0 0 1 17 8c0 .38-.04.74-.12 1.1zM11 11h3l-4-4-4 4h3v3h2v-3z"/>
+                                </svg>
+                                <span id="fileName">Choose file (PDF, DOC, DOCX)</span>
+                            </label>
+                        </div>
+                        <span class="form-error" id="cvError"></span>
+                    </div>
+
+                    <!-- Terms and Conditions -->
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input 
+                                type="checkbox" 
+                                id="terms" 
+                                name="terms" 
+                                class="form-checkbox"
+                                required
+                            >
+                            <span class="checkbox-text">
+                                I agree to the club's <a href="#" class="terms-link">terms and conditions</a>
+                                <span class="required">*</span>
+                            </span>
+                        </label>
+                        <span class="form-error" id="termsError"></span>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="submit-button" id="submitButton" disabled>
+                        <span class="button-text">Submit Application</span>
+                        <svg class="button-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-modal-overlay"></div>
+        <div class="success-modal-content">
+            <div class="success-icon">
+                <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                    <circle cx="40" cy="40" r="38" stroke="#10b981" stroke-width="4"/>
+                    <path d="M25 40l10 10 20-20" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h2 class="success-title">Application Submitted Successfully!</h2>
+            <p class="success-message">
+                Thank you for your interest in joining Varphi Club. We'll review your application and send you confirmation via email within 48 hours.
+            </p>
+            <div class="success-reference">
+                <strong>Reference Number:</strong> <span id="referenceNumber"></span>
+            </div>
+            <button class="success-button" onclick="closeSuccessModal()">OK</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">Varphi Club</h3>
+                    <p class="footer-description">We strive to promote mathematics culture and develop students' logical and analytical thinking skills.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="join.html">Join Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-heading">Contact Us</h4>
+                    <ul class="footer-contact">
+                        <li>Email:varphiclub@gmail.com</li>
+                        <li>Phone: </li>
+                        <li>Location: University of alger 1</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Varphi Club. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script type="module" src="js/join.js"></script>
+</body>
+</html>
