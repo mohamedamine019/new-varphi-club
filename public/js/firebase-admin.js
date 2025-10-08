@@ -415,3 +415,48 @@ window.deleteSalary = async id => {
    14.  Auth Gate + Dashboard Init
 ---------------------------------------------------------- */
 
+auth.onAuthStateChanged(async user => {
+  if (!user) {
+    window.location.href = "join.html";
+    return;
+  }
+
+  const userSnap = await getDoc(doc(db, "users", user.uid));
+  currentRole = userSnap.exists() ? userSnap.data().role?.rank || "guest" : "guest";
+  currentPermissions = getRolePermissions(currentRole);
+
+  if (currentRole === "guest") {
+    alert("Access denied. You must be approved to access the admin dashboard.");
+    window.location.href = "join.html";
+    return;
+  }
+
+  // Show sections
+  if (currentPermissions.canViewRegistrations) {
+    document.getElementById('registrationsSection').style.display = 'block';
+    document.getElementById('recentRegistrationsSection').style.display = 'block';
+    listenRegistrations();
+    listenStats();
+  }
+  if (currentPermissions.canViewEvents) {
+    document.getElementById('eventsSection').style.display = 'block';
+    listenEvents();
+  }
+  if (currentPermissions.canApproveEvents) {
+    document.getElementById('adminApprovalSection').style.display = 'block';
+    listenPendingEvents();
+  }
+  if (currentPermissions.canChat) {
+    document.getElementById('chatSection').style.display = 'block';
+    listenChat();
+  }
+  if (currentPermissions.canViewSalaries) {
+    document.getElementById('salariesSection').style.display = 'block';
+    loadUsersForSalary();
+    listenSalaries();
+  }
+
+  // Hide login screen
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('adminDashboard').style.display = 'block';
+});
